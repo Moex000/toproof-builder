@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TopRoof Estimate & Invoice Builder</title>
  <link rel="manifest" href="manifest.json">
+ <meta name="robots" content="noindex, nofollow">
 <style>
 :root{--bg:#f6f4f1;--card:#fff;--tx:#1f2937;--mu:#6b7280;--bd:#e2ddd6;--red:#b5121b;--in:#fff;--hl:#fff7d6;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -211,5 +212,6 @@ document.addEventListener('input',preview);window.addEventListener('resize',prev
 $('date').value=today();setType('est');
  $('date').value=today();setType('est');
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}
+ (function(){const PIN='2813';if(sessionStorage.getItem('tr_ok')==='1')return;const o=document.createElement('div');o.style='position:fixed;inset:0;background:#17181a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:99999;font-family:sans-serif';o.innerHTML='<h2 style="margin:0;color:#b5121b">TopRoof Supply</h2><p style="margin:0;font-size:13px;color:#9a9a9a">Enter PIN to continue</p><input id="trp" type="password" inputmode="numeric" maxlength="8" style="padding:12px;font-size:20px;text-align:center;border-radius:8px;border:1px solid #3a3c3f;background:#222426;color:#fff;width:160px"><button id="trb" style="padding:12px 24px;background:#b5121b;color:#fff;border:0;border-radius:8px;font-weight:700;font-size:15px">Unlock</button><div id="tre" style="color:#f87171;font-size:12px;min-height:16px"></div>';document.body.appendChild(o);const go=()=>{if(document.getElementById('trp').value===PIN){sessionStorage.setItem('tr_ok','1');o.remove();}else{document.getElementById('tre').textContent='Wrong PIN';}};document.getElementById('trb').onclick=go;document.getElementById('trp').onkeydown=e=>{if(e.key==='Enter')go();};})();
 </script></body></html>
 </script></body></html>
