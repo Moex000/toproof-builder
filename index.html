@@ -208,4 +208,7 @@ $('addC').onclick=()=>{items.push({q:'1',u:'Each',d:'',p:''});render()};
 $('rst').onclick=()=>{items=[];$('ok').textContent='';['company','contact','phone','email','addr','ship','po','edel','q','zip','dphone','note'].forEach(k=>$(k).value='');$('del').value='0';$('date').value=today();$('res').classList.add('hid');render();setType(type)};
 document.addEventListener('input',preview);window.addEventListener('resize',preview);
 $('date').value=today();setType('est');
+ $('date').value=today();setType('est');
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}
+</script></body></html>
 </script></body></html>
