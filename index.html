@@ -220,5 +220,13 @@ $('date').value=today();setType('est');
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}
  (function(){const PIN='2813';if(sessionStorage.getItem('tr_ok')==='1')return;const o=document.createElement('div');o.style='position:fixed;inset:0;background:#17181a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:99999;font-family:sans-serif';o.innerHTML='<h2 style="margin:0;color:#b5121b">TopRoof Supply</h2><p style="margin:0;font-size:13px;color:#9a9a9a">Enter PIN to continue</p><input id="trp" type="password" inputmode="numeric" maxlength="8" style="padding:12px;font-size:20px;text-align:center;border-radius:8px;border:1px solid #3a3c3f;background:#222426;color:#fff;width:160px"><button id="trb" style="padding:12px 24px;background:#b5121b;color:#fff;border:0;border-radius:8px;font-weight:700;font-size:15px">Unlock</button><div id="tre" style="color:#f87171;font-size:12px;min-height:16px"></div>';document.body.appendChild(o);const go=()=>{if(document.getElementById('trp').value===PIN){sessionStorage.setItem('tr_ok','1');o.remove();}else{document.getElementById('tre').textContent='Wrong PIN';}};document.getElementById('trb').onclick=go;document.getElementById('trp').onkeydown=e=>{if(e.key==='Enter')go();};})();
 (function(){const w=document.querySelector('.wrap'),p=document.getElementById('pv');if(!w||!p)return;const pc=p.closest('.card')||p.parentElement,l=document.createElement('div');l.id='tr-left';pc.id='tr-right';[...w.children].forEach(el=>{if(el.tagName!=='HEADER'&&el!==pc)l.appendChild(el);});w.insertBefore(l,pc);if(typeof drawPreview==='function')drawPreview();})();
-</script></body></html>
+(function(){
+let s=invPage.toString();
+s=s.replace("LW=Math.round(W*.37),RX=Math.round(W*.66),RW=W-RX","LW=250,RX=W-300,RW=300");
+const NEWL="L=(a,v,h,tp)=>{const t=String(v||''),one=(a==='Email:'||a==='Phone:'||a==='Date:'||a==='P.O.#:'),fs=t.length>(tp===2?30:20)?'9pt':'11pt';return `<div style=\"display:flex;min-height:${h||25}px;align-items:${tp?'flex-start':'center'}\"><div style=\"width:${tp===2?78:100}px;font-weight:bold;font-size:11pt;flex:none\">${a}</div><div style=\"font-size:${fs};line-height:1.15;min-width:0;flex:1;white-space:${one?'nowrap':'normal'};word-break:break-word\">${nl(v)}</div></div>`};";
+s=s.replace(/L=\(a,v,h,tp\)=>`[\s\S]*?`;/,()=>NEWL);
+s=s.replace("left:${Math.round((LW+RX)/2-65)}px;top:8px;width:130px;height:100px","left:${Math.round((LW+RX)/2-62)}px;top:30px;width:124px;height:96px");
+window.invPage=(0,eval)('('+s+')');
+drawPreview();
+})();
 </script></body></html>
