@@ -225,7 +225,7 @@ let s=invPage.toString();
 s=s.replace("LW=Math.round(W*.37),RX=Math.round(W*.66),RW=W-RX","LW=250,RX=W-300,RW=300");
 const NEWL="L=(a,v,h,tp)=>{const t=String(v||''),one=(a==='Email:'||a==='Phone:'||a==='Date:'||a==='P.O.#:'),fs=t.length>(tp===2?30:20)?'9pt':'11pt';return `<div style=\"display:flex;min-height:${h||25}px;align-items:${tp?'flex-start':'center'}\"><div style=\"width:${tp===2?78:100}px;font-weight:bold;font-size:11pt;flex:none\">${a}</div><div style=\"font-size:${fs};line-height:1.15;min-width:0;flex:1;white-space:${one?'nowrap':'normal'};word-break:break-word\">${nl(v)}</div></div>`};";
 s=s.replace(/L=\(a,v,h,tp\)=>`[\s\S]*?`;/,()=>NEWL);
-s=s.replace("left:${Math.round((LW+RX)/2-65)}px;top:8px;width:130px;height:100px","left:${Math.round((LW+RX)/2-62)}px;top:30px;width:124px;height:96px");
+s=s.replace("left:${Math.round((LW+RX)/2-65)}px;top:8px;width:130px;height:100px","left:187px;top:36px;width:170px;height:131px");
 window.invPage=(0,eval)('('+s+')');
 drawPreview();
 })();
