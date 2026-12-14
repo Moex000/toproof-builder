@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toproof-builder-v18';
+const CACHE_NAME = 'toproof-builder-v19';
 const ASSETS = [
   './',
   './index.html',
